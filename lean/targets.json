@@ -24,6 +24,30 @@
           "value": "该恒等式确定了 Rueppel 倒数构造的每个整数 Hankel 行列式，包括其符号以及行列式为零的全部矩阵阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent for the zeroth power of two is zero, yielding constant coefficient one. Transform index zero uses a one-by-one matrix. All four residue classes are included, including the class with zero determinant.",
+        "correspondence": {
+          "conclusion": "For each index, the integer determinant equals one at remainder zero, minus one at remainders one and two, and zero at remainder three, with remainders taken modulo four.",
+          "correspondence": "Coefficients with exponents one less than powers of two specify the same series. Evaluating the reciprocal at the squared variable gives the reciprocal of the evaluated series. Matrix indexing and the four remainder values then agree term by term.",
+          "definitions": "Section One on page two gives the Rueppel generating function and the zero-based Hankel convention. The frozen target uses integer power series and a matrix whose entry is the coefficient at the sum of its two indices.",
+          "hypotheses": "The Rueppel series is fixed. Its degree-zero coefficient is one, so it has an integer formal reciprocal. The squared variable has zero constant term, so formal substitution is defined. Every natural index is included.",
+          "reviewer": "site-review-ac70mQ8Is4cMav-vKr62d0lEovrrWqk5K9qUclljYnU",
+          "scope": "The statement covers Conjecture Ten in full. Example Nine on page six exhibits the initial segment. The later Catalan conjecture and Conjecture Eleven use other generating series and request reduction modulo two.",
+          "source_statement": "Paul Barry, Section Three, Conjecture Ten on page seven, asserts that the Hankel transform of one minus the variable divided by the Rueppel series at the squared variable repeats one, minus one, minus one, zero."
+        },
+        "dependencies": "The target uses Mathlib for integer formal series, reciprocal and substitution, finite matrices and determinants. The proof adapter references the fixed Trureturing theorem, and the frozen statement itself imports Mathlib.",
+        "domains": "Series and matrix entries are integral. The power index and transform index range over the natural numbers, and each matrix index ranges from zero through the transform index.",
+        "evidence": {
+          "audit_sha256": "6bec622ecc0f39c7d62270a5a197ce3b8bb474bbbb03033b81c40f61e6c9c119",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f92dc54e14c89b30d7bc0e6dc76c81ada5060b21584c553b98544a16476bc234"
+        },
+        "nonvacuity": "The specified series exists in the integer formal power series ring and has a reciprocal there. Each natural index gives an actual finite matrix, including the initial matrix with entry one.",
+        "preparer": "site-publication-556493b4a9f50bab6f9e1747fee4f589515bd6c1",
+        "reviewer": "site-review-ac70mQ8Is4cMav-vKr62d0lEovrrWqk5K9qUclljYnU",
+        "source_sha256": "c52314c588770e6f87f5e051d559f5cb6c836cb95e05bf5ed9d8298761bebe93",
+        "target_digest": "43431c6d8d2e5a41da991b7e4fbddfa50e34007d133728401f8722c908b1fd1f"
+      },
       "source": {
         "authors": [
           "Paul Barry"
@@ -34,7 +58,7 @@
         "revision": "556493b4a9f50bab6f9e1747fee4f589515bd6c1",
         "sha256": "c52314c588770e6f87f5e051d559f5cb6c836cb95e05bf5ed9d8298761bebe93"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "43431c6d8d2e5a41da991b7e4fbddfa50e34007d133728401f8722c908b1fd1f"
     }
   }
