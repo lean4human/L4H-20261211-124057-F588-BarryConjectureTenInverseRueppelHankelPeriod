@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-124057-F588-BarryConjectureTenInverseRueppelHankelPeriod",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_j=[x^j]g(x)$ be the coefficient of degree $j$ in $g(x)=1-\\frac{x}{r(x^2)}$. For each $n\\ge 0$, let $h_n=\\det\\!\\left(a_{i+j}\\right)_{0\\le i,j\\le n}$, the determinant of the integer Hankel matrix of size $n+1$. Prove that for every $n\\ge 0$,\n\n$$\nh_n =\n\\begin{cases}\n1 & n\\equiv 0\\pmod{4},\\\\\n-1 & n\\equiv 1\\text{ or }2\\pmod{4},\\\\\n0 & n\\equiv 3\\pmod{4}.\n\\end{cases}\n$$",
+          "title": "Barry’s Conjecture Ten on the Inverse Rueppel Hankel Transform",
+          "value": "This identity determines every integer Hankel determinant of the inverse Rueppel construction, including its signs and exactly which sizes have zero determinant."
+        },
+        "zh": {
+          "statement": "令 $a_j=[x^j]g(x)$ 为 $g(x)=1-\\frac{x}{r(x^2)}$ 的 $j$ 次项系数。对每个 $n\\ge 0$，令 $h_n=\\det\\!\\left(a_{i+j}\\right)_{0\\le i,j\\le n}$，即阶数为 $n+1$ 的整数 Hankel 矩阵的行列式。证明对所有 $n\\ge 0$，\n\n$$\nh_n =\n\\begin{cases}\n1 & n\\equiv 0\\pmod{4},\\\\\n-1 & n\\equiv 1\\text{ 或 }2\\pmod{4},\\\\\n0 & n\\equiv 3\\pmod{4}.\n\\end{cases}\n$$",
+          "title": "巴里关于 Rueppel 倒数级数的 Hankel 变换的猜想十",
+          "value": "该恒等式确定了 Rueppel 倒数构造的每个整数 Hankel 行列式，包括其符号以及行列式为零的全部矩阵阶数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "Conjectures and results on some generalized Rueppel sequences, Section Three, Conjecture Ten, page seven. Section One, page two, defines the series and the Hankel indexing convention.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry posed the conjecture in his 2021 preprint. The Trureturing formalization proves the entire conjecture by determinant identities for reciprocal series and parity decompositions.",
+        "revision": "556493b4a9f50bab6f9e1747fee4f589515bd6c1",
+        "sha256": "c52314c588770e6f87f5e051d559f5cb6c836cb95e05bf5ed9d8298761bebe93"
+      },
+      "state": "preparing",
+      "target_digest": "43431c6d8d2e5a41da991b7e4fbddfa50e34007d133728401f8722c908b1fd1f"
+    }
+  }
 }
