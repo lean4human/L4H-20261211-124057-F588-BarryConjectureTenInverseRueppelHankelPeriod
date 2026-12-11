@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exponent at power index zero is zero. Higher powers give positive exponents and supply no additional constant term.",
+      "clause": "rueppel-series",
+      "conclusion": "The Lean coefficient rule recovers exactly the Rueppel series used as the denominator input in Conjecture Ten.",
+      "definitions": "The coefficient is one at an exponent obtained by subtracting one from a power of two and zero elsewhere, as in the sum on page two.",
+      "dependencies": "Mathlib constructs the power series from the integer coefficient function with classical decidability for the support test.",
+      "hypotheses": "The power series has integer coefficients. Each power of two is at least one, so natural subtraction gives the stated exponent.",
+      "nonvacuity": "The rule defines a coefficient at every natural degree. In particular the constant coefficient is supplied by power index zero.",
+      "quantifiers": "Each natural degree is tested for a natural power index. The series is fixed before quantifying over the Hankel transform index.",
+      "scope_and_credit": "The Rueppel generating function is defined by Barry in Section One on page two and used in his Conjecture Ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The substituted reciprocal has constant coefficient one, and multiplication by the variable leaves the constructed series with constant coefficient one.",
+      "clause": "formal-reciprocal",
+      "conclusion": "Multiplication by the variable and subtraction from one give the generating function printed in Conjecture Ten.",
+      "definitions": "The formal inverse with specified constant unit one is composed with the squared variable, which is equivalent to inverting the composed Rueppel series.",
+      "dependencies": "The translation uses Mathlib formal power series inversion and substitution. Substitution preserves the reciprocal identity at the squared variable.",
+      "hypotheses": "The degree-zero Rueppel coefficient equals one, and the squared variable has zero constant term. These facts ensure the operations are defined.",
+      "nonvacuity": "The normalized Rueppel series is a unit over the integers, so the quotient is defined with integral formal coefficients.",
+      "quantifiers": "The same reciprocal and substitution are used at every natural coefficient degree and at every Hankel transform index.",
+      "scope_and_credit": "Barry gives the generating function in Example Nine and names the conjecture for that same series on the following page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the coefficient is one, so the size-one matrix in the first transform term has entry one.",
+      "clause": "series-coefficients",
+      "conclusion": "Every matrix entry takes the coefficient at the degree given by its row index plus its column index.",
+      "definitions": "The coefficient notation in the frozen manuscript selects a coefficient of the constructed series, and Lean applies PowerSeries.coeff to that same series.",
+      "dependencies": "Mathlib provides integer coefficient extraction and the formal expression obtained from the normalized Rueppel series.",
+      "hypotheses": "The generating function is a formal series over the integers, giving an integer at each degree.",
+      "nonvacuity": "All degrees needed for the finite matrices occur in the coefficient function, including degrees at which the coefficient vanishes.",
+      "quantifiers": "The coefficient rule applies to every natural degree and is used in particular at every sum of a row and a column index.",
+      "scope_and_credit": "Barry describes the input as the sequence with the specified generating function. Its coefficients give precisely that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Transform index zero gives a one-by-one determinant. Increasing the index by one adds one row and one column.",
+      "clause": "hankel-indexing",
+      "conclusion": "The left-hand side of the Lean equality is the integer Hankel determinant at the same zero-based transform index as the manuscript.",
+      "definitions": "The integer matrix formed by coefficient extraction at the sum of indices is the Hankel matrix. Taking its determinant produces the stated transform term.",
+      "dependencies": "Mathlib supplies the finite indexing type, matrix constructor and determinant over the integer coefficient ring.",
+      "hypotheses": "There are no further restrictions on the transform index. The matrix is square over the integers at every permitted size.",
+      "nonvacuity": "Each natural index determines a nonempty finite square matrix. For index zero its single coefficient is the constant term of the input series.",
+      "quantifiers": "The universal natural index includes zero. Both matrix indices range from zero through that index, as expressed by the finite type of size one larger.",
+      "scope_and_credit": "Section One on page two uses the same determinant convention for both Catalan and Rueppel sequences. Conjecture Ten uses that Hankel transform.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first four indices the right side reads one, minus one, minus one, zero. Each later index takes the same value as its remainder class.",
+      "clause": "integer-period",
+      "conclusion": "The equality asserts the positive conjecture with the four values in Barry’s stated order, and the adapter proves this same equality.",
+      "definitions": "The residue branches assign one at zero, zero at three, and minus one in the two remaining residue classes.",
+      "dependencies": "The frozen proposition needs only Mathlib. The fixed formal proof uses reciprocal Hankel and parity identities under the same universal quantifier.",
+      "hypotheses": "The comparison is in the integers and includes all square Hankel matrices in the sequence, including those with zero determinant.",
+      "nonvacuity": "Each of the four branches of the manuscript case distinction has an index realizing it, already within the first four terms.",
+      "quantifiers": "The equality is required at every natural index. Taking the remainder on division by four exhausts the possible indices.",
+      "scope_and_credit": "Barry posed the full periodicity claim on page seven. The fixed Trureturing theorem proves it for every natural index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f92dc54e14c89b30d7bc0e6dc76c81ada5060b21584c553b98544a16476bc234",
+  "repository": "lean4human/L4H-20261211-124057-F588-BarryConjectureTenInverseRueppelHankelPeriod",
+  "reviewer_operation": "site-review-ac70mQ8Is4cMav-vKr62d0lEovrrWqk5K9qUclljYnU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full statement of Paul Barry’s Conjecture Ten on page seven, its computed prefix on page six, and the generating function and Hankel indexing on page two. The anchors account for the fixed integer Rueppel series, the formal quotient after squaring the variable, coefficient extraction, the determinant at every zero-based index, and all four signed residue classes. The claim stands on its own, with no omitted hypotheses or separate questions within Conjecture Ten.",
+  "source_digest": "c52314c588770e6f87f5e051d559f5cb6c836cb95e05bf5ed9d8298761bebe93",
+  "target_id": "proposition"
+}
