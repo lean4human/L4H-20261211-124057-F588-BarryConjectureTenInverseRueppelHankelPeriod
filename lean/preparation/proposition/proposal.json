@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the ring $\\mathbb{Z}[[x]]$ of formal power series with integer coefficients, set $r(x)=\\sum_{k\\ge 0}x^{2^k-1}$.",
+      "id": "rueppel-series",
+      "lean_fragment": "    let r : PowerSeries ℤ :=\n      PowerSeries.mk fun j => if ∃ k : ℕ, j = 2 ^ k - 1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its constant term is one, so $r(x^2)$ has a unique formal reciprocal.",
+      "id": "formal-reciprocal",
+      "lean_fragment": "        (1 - PowerSeries.X * PowerSeries.subst (PowerSeries.X ^ 2)\n          (PowerSeries.invOfUnit r 1))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_j=[x^j]g(x)$ be the coefficient of degree $j$ in $g(x)=1-\\frac{x}{r(x^2)}$.",
+      "id": "series-coefficients",
+      "lean_fragment": "      (Matrix.of (fun i j : Fin (n + 1) => PowerSeries.coeff (i.val + j.val)\n        (1 - PowerSeries.X * PowerSeries.subst (PowerSeries.X ^ 2)\n          (PowerSeries.invOfUnit r 1)))).det =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 0$, let $h_n=\\det\\!\\left(a_{i+j}\\right)_{0\\le i,j\\le n}$, the determinant of the integer Hankel matrix of size $n+1$.",
+      "id": "hankel-indexing",
+      "lean_fragment": "    ∀ n : ℕ,\n      (Matrix.of (fun i j : Fin (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n\\ge 0$,\n\n$$\nh_n =\n\\begin{cases}\n1 & n\\equiv 0\\pmod{4},\\\\\n-1 & n\\equiv 1\\text{ or }2\\pmod{4},\\\\\n0 & n\\equiv 3\\pmod{4}.\n\\end{cases}\n$$",
+      "id": "integer-period",
+      "lean_fragment": "          (PowerSeries.invOfUnit r 1)))).det =\n      if n % 4 = 0 then 1 else if n % 4 = 3 then 0 else -1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-556493b4a9f50bab6f9e1747fee4f589515bd6c1",
+  "reading": {
+    "en": {
+      "contribution": "The identity determines every Hankel determinant of the transformed Rueppel series. It specifies which matrix sizes give a positive value, a negative value, or zero.",
+      "credit": "Paul Barry posed Conjecture Ten in his July 2021 preprint. Trureturing supplied a Lean proof of the full conjecture using reciprocal series identities and parity decompositions.",
+      "motivation": "Barry computed a repeating initial segment of the Hankel transform. The conjecture asks whether the same four signed integer values recur at every size.",
+      "statement": "Let $a_j=[x^j]g(x)$ be the coefficient of degree $j$ in $g(x)=1-\\frac{x}{r(x^2)}$. For each $n\\ge 0$, let $h_n=\\det\\!\\left(a_{i+j}\\right)_{0\\le i,j\\le n}$, the determinant of the integer Hankel matrix of size $n+1$. Prove that for every $n\\ge 0$,\n\n$$\nh_n =\n\\begin{cases}\n1 & n\\equiv 0\\pmod{4},\\\\\n-1 & n\\equiv 1\\text{ or }2\\pmod{4},\\\\\n0 & n\\equiv 3\\pmod{4}.\n\\end{cases}\n$$",
+      "title": "Barry’s Conjecture Ten on the Inverse Rueppel Hankel Transform"
+    },
+    "zh": {
+      "contribution": "该恒等式求出变换后 Rueppel 级数的全部 Hankel 行列式，并逐一确定哪些矩阵阶数得到正值、负值或零。",
+      "credit": "保罗·巴里在二〇二一年七月版预印本中提出猜想十。Trureturing 用形式倒数的恒等式与奇偶分块在 Lean 中证明了完整猜想。",
+      "motivation": "巴里算出了 Hankel 变换的一个重复前缀，并猜想这组四项整数值在所有矩阵阶数上依次重复。",
+      "statement": "令 $a_j=[x^j]g(x)$ 为 $g(x)=1-\\frac{x}{r(x^2)}$ 的 $j$ 次项系数。对每个 $n\\ge 0$，令 $h_n=\\det\\!\\left(a_{i+j}\\right)_{0\\le i,j\\le n}$，即阶数为 $n+1$ 的整数 Hankel 矩阵的行列式。证明对所有 $n\\ge 0$，\n\n$$\nh_n =\n\\begin{cases}\n1 & n\\equiv 0\\pmod{4},\\\\\n-1 & n\\equiv 1\\text{ 或 }2\\pmod{4},\\\\\n0 & n\\equiv 3\\pmod{4}.\n\\end{cases}\n$$",
+      "title": "巴里关于 Rueppel 倒数级数的 Hankel 变换的猜想十"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-124057-F588-BarryConjectureTenInverseRueppelHankelPeriod",
+  "review_scope": {
+    "boundary_cases": "The exponent for the zeroth power of two is zero, yielding constant coefficient one. Transform index zero uses a one-by-one matrix. All four residue classes are included, including the class with zero determinant.",
+    "correspondence": {
+      "conclusion": "For each index, the integer determinant equals one at remainder zero, minus one at remainders one and two, and zero at remainder three, with remainders taken modulo four.",
+      "correspondence": "Coefficients with exponents one less than powers of two specify the same series. Evaluating the reciprocal at the squared variable gives the reciprocal of the evaluated series. Matrix indexing and the four remainder values then agree term by term.",
+      "definitions": "Section One on page two gives the Rueppel generating function and the zero-based Hankel convention. The frozen target uses integer power series and a matrix whose entry is the coefficient at the sum of its two indices.",
+      "hypotheses": "The Rueppel series is fixed. Its degree-zero coefficient is one, so it has an integer formal reciprocal. The squared variable has zero constant term, so formal substitution is defined. Every natural index is included.",
+      "reviewer": "site-review-ac70mQ8Is4cMav-vKr62d0lEovrrWqk5K9qUclljYnU",
+      "scope": "The statement covers Conjecture Ten in full. Example Nine on page six exhibits the initial segment. The later Catalan conjecture and Conjecture Eleven use other generating series and request reduction modulo two.",
+      "source_statement": "Paul Barry, Section Three, Conjecture Ten on page seven, asserts that the Hankel transform of one minus the variable divided by the Rueppel series at the squared variable repeats one, minus one, minus one, zero."
+    },
+    "dependencies": "The target uses Mathlib for integer formal series, reciprocal and substitution, finite matrices and determinants. The proof adapter references the fixed Trureturing theorem, and the frozen statement itself imports Mathlib.",
+    "domains": "Series and matrix entries are integral. The power index and transform index range over the natural numbers, and each matrix index ranges from zero through the transform index.",
+    "nonvacuity": "The specified series exists in the integer formal power series ring and has a reciprocal there. Each natural index gives an actual finite matrix, including the initial matrix with entry one.",
+    "preparer": "site-publication-556493b4a9f50bab6f9e1747fee4f589515bd6c1",
+    "reviewer": "site-review-ac70mQ8Is4cMav-vKr62d0lEovrrWqk5K9qUclljYnU",
+    "source_sha256": "c52314c588770e6f87f5e051d559f5cb6c836cb95e05bf5ed9d8298761bebe93",
+    "target_digest": "43431c6d8d2e5a41da991b7e4fbddfa50e34007d133728401f8722c908b1fd1f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Barry"
+    ],
+    "locator": "Conjectures and results on some generalized Rueppel sequences, Section Three, Conjecture Ten, page seven. Section One, page two, defines the series and the Hankel indexing convention.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry posed the conjecture in his 2021 preprint. The Trureturing formalization proves the entire conjecture by determinant identities for reciprocal series and parity decompositions.",
+    "revision": "556493b4a9f50bab6f9e1747fee4f589515bd6c1",
+    "sha256": "c52314c588770e6f87f5e051d559f5cb6c836cb95e05bf5ed9d8298761bebe93"
+  },
+  "source_digest": "c52314c588770e6f87f5e051d559f5cb6c836cb95e05bf5ed9d8298761bebe93",
+  "sources": {
+    "README.md": {
+      "sha256": "c52314c588770e6f87f5e051d559f5cb6c836cb95e05bf5ed9d8298761bebe93"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let r : PowerSeries ℤ :=\n      PowerSeries.mk fun j => if ∃ k : ℕ, j = 2 ^ k - 1 then 1 else 0\n    ∀ n : ℕ,\n      (Matrix.of (fun i j : Fin (n + 1) => PowerSeries.coeff (i.val + j.val)\n        (1 - PowerSeries.X * PowerSeries.subst (PowerSeries.X ^ 2)\n          (PowerSeries.invOfUnit r 1)))).det =\n      if n % 4 = 0 then 1 else if n % 4 = 3 then 0 else -1\n",
+    "state": "preparing",
+    "target_digest": "43431c6d8d2e5a41da991b7e4fbddfa50e34007d133728401f8722c908b1fd1f"
+  },
+  "target_id": "proposition"
+}
